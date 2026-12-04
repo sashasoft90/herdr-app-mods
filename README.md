@@ -6,9 +6,22 @@ mod (`mods/<name>/`), the keys it expects (`keys.json`), a `RECIPE.md` (the brie
 
 | Mod | What it does | Platform |
 |---|---|---|
+| [webview](webview/) | A real browser (WebView2) as a Herdr pane: split, move, zoom it like a terminal; Ctrl-click a link in any terminal (also ssh into WSL) opens it there; logins stay | Windows |
 | [edge-side](edge-side/) | Ctrl-click a link in any terminal (also an ssh session into WSL) and it opens in a dedicated Microsoft Edge window beside Herdr; F4 brings it back | Windows |
 
 ## Install
+
+### webview
+
+1. Copy `webview/mods/webview/` into `~/.config/herdr-app/mods/`.
+2. Download `herdr-webview.exe` from the [latest release](https://github.com/sashasoft90/herdr-app-mods/releases)
+   into `~/.config/herdr-app/mods/webview/bin/` (or build it: `task webview:build`, needs Rust).
+3. Merge `webview/keys.json` into `~/.config/herdr-app/keys.json` (F4 splits a Browser pane right) and run
+   `herdr-app check`.
+
+Needs the WebView2 runtime, which Windows 10/11 ship.
+
+### Other mods
 
 Ask your agent: "add the mod https://github.com/sashasoft90/herdr-app-mods/tree/main/edge-side". It follows the steps
 in `~/.config/herdr-app/AGENTS.md`: copy `mods/<name>/` into `~/.config/herdr-app/mods/`, merge `keys.json` into yours,

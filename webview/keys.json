@@ -1,0 +1,5 @@
+{
+  "global": {
+    "f4": { "command": "pane.split", "args": { "direction": "right", "mod": "webview" } }
+  }
+}

@@ -5,3 +5,5 @@
 *.error
 jsconfig.json
 *.d.ts
+target/
+webview/mods/webview/bin/

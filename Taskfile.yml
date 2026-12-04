@@ -1,0 +1,15 @@
+version: "3"
+
+tasks:
+  webview:build:
+    desc: Build the herdr-webview helper and put it in the webview mod (mods/webview/bin)
+    dir: webview/helper
+    cmds:
+      - cargo build --release
+      - pwsh -NoProfile -Command "New-Item -ItemType Directory -Force ../mods/webview/bin | Out-Null; Get-Process herdr-webview -ErrorAction SilentlyContinue | Stop-Process -Force -PassThru | Wait-Process -Timeout 10 -ErrorAction SilentlyContinue; Copy-Item target/release/herdr-webview.exe ../mods/webview/bin/ -Force"
+
+  webview:link:
+    desc: Link the webview mod into Herdr (junction), for development
+    cmds:
+      - pwsh -NoProfile -Command "if (-not (Test-Path $HOME/.config/herdr-app/mods/webview)) { New-Item -ItemType Junction -Path $HOME/.config/herdr-app/mods/webview -Target (Resolve-Path webview/mods/webview) | Out-Null }"
+      - herdr-app check $HOME/.config/herdr-app/mods/webview

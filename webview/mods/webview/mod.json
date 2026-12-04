@@ -1,0 +1,6 @@
+{
+  "place": "none",
+  "title": "Browser",
+  "link_handlers": [{ "kind": "url", "pattern": "(?i)^https?://" }],
+  "palette": [{ "title": "Browser (WebView2): split right", "command": "pane.split", "args": { "direction": "right", "mod": "webview" }, "words": "web edge chromium webview" }]
+}
