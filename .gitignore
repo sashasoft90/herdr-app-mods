@@ -1,0 +1,7 @@
+.idea/
+.vscode/
+*.bak
+*.bak-*
+*.error
+jsconfig.json
+*.d.ts
