@@ -1,7 +1,0 @@
-{
-  "place": "none",
-  "title": "Edge beside",
-  "overlay": { "width": 1, "height": 1 },
-  "link_handlers": [{ "kind": "url", "pattern": "(?i)^https?://" }],
-  "palette": [{ "title": "Edge beside Herdr", "command": "mod.open", "args": { "name": "edge-side" }, "words": "browser web chromium" }]
-}
